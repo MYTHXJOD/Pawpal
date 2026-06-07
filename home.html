@@ -82,6 +82,7 @@ body.dark{
   gap:22px;
   list-style:none;
   align-items:center;
+  flex-wrap:wrap;
 }
 
 .navbar a{
@@ -101,6 +102,44 @@ body.dark{
   border-radius:8px;
   cursor:pointer;
   color:white;
+  border:none;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:768px){
+
+  .navbar{
+    flex-direction:column;
+    padding:15px;
+    gap:15px;
+  }
+
+  .logo{
+    width:60px;
+    height:60px;
+  }
+
+  .navbar ul{
+    justify-content:center;
+    gap:12px;
+    padding:0;
+    margin:0;
+  }
+
+  .navbar a{
+    font-size:14px;
+  }
+
+  #logout{
+    padding:5px 10px;
+    font-size:13px;
+  }
+
+  body{
+    overflow-x:hidden;
+  }
+
 }
 
 /* ================= HERO ================= */
