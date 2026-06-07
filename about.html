@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - PawPal</title>
+
+<style>
+:root {
+  --bg-light: #f4f7fb;
+  --bg-dark: #121212;
+  --card-light: #ffffff;
+  --card-dark: #1f1f1f;
+  --text-light: #333;
+  --text-dark: #f1f1f1;
+  --primary: #009879;
+}
+
+body {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  background: var(--bg-light);
+  color: var(--text-light);
+  transition: 0.3s;
+}
+
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+
+.navbar {
+  padding: 16px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+}
+
+.brand img {
+  height: 48px;
+  border-radius: 50%;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+}
+
+.toggle {
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#logout {
+  background: red;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+}
+
+
+.about-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+.about-hero {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.about-hero h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.about-hero p {
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.about-card {
+  background: var(--card-light);
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+body.dark .about-card {
+  background: var(--card-dark);
+}
+
+.about-card:hover {
+  transform: translateY(-6px);
+}
+
+.about-card h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .navbar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .about-hero h1 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="navbar">
+  <div class="brand">
+    <img src="logo.png" alt="PawPal Logo">
+  </div>
+
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li class="toggle" onclick="toggleTheme()">🌙</li>
+    <li id="logout" onclick="logout()">Logout</li>
+  </ul>
+</div>
+
+
+<div class="about-container">
+
+  <div class="about-hero">
+    <h1>About PawPal 🐾</h1>
+    <p>Your trusted companion for pet care, love, and guidance</p>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="about-card">
+      <h3>Our Mission</h3>
+      <p>
+        PawPal exists to help pet parents take better care of their pets by
+        providing reliable information on health, nutrition, and lifestyle.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3>What We Do</h3>
+      <p>
+        We share informative content that helps pet owners understand their
+        pets better and make responsible care decisions.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3>Why Choose PawPal</h3>
+      <p>
+        PawPal is built by pet lovers, designed to be simple, friendly,
+        and accessible on any device.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3>Future Vision</h3>
+      <p>
+        In the future, PawPal will allow users to book pet services,
+        consult veterinarians, and manage pet profiles.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+const username = localStorage.getItem("username");
+if (!username) {
+  window.location.href = "care.html";
+}
+
+
+function logout() {
+  localStorage.removeItem("username");
+  window.location.href = "care.html";
+}
+
+
+function applyTheme() {
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+}
+
+applyTheme();
+</script>
+
+</body>
+</html>

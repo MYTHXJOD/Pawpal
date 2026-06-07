@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrition Tips - PawPal</title>
+
+<style>
+/* ================= COLOR SYSTEM ================= */
+:root {
+  --accent: #009879;
+  --bg-card: rgba(255,255,255,0.94);
+  --bg-tool: rgba(238,247,244,0.94);
+  --text-main: #1f2d2b;
+  --text-muted: #5f6f6c;
+}
+
+/* Dark mode */
+body.dark {
+  --bg-card: rgba(22,41,38,0.92);
+  --bg-tool: rgba(29,53,49,0.92);
+  --text-main: #e8f2ef;
+  --text-muted: #a8c3bc;
+}
+
+/* ================= BASE ================= */
+body {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  color: var(--text-main);
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("ndogu.png") center/cover no-repeat fixed;
+}
+
+
+.navbar {
+  padding: 16px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+}
+
+.navbar img {
+  height: 60px;
+  border-radius: 50%;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+}
+
+.toggle {
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#logout {
+  background: red;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+h1, h2 {
+  text-align: center;
+  color: var(--accent);
+}
+
+.intro {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 50px;
+  line-height: 1.6;
+  color: #e9f5f2;
+}
+
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+
+.info-box {
+  background: var(--bg-card);
+  padding: 32px;
+  border-radius: 22px;
+  line-height: 1.8;
+}
+
+.info-box h2 {
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+p {
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+
+.calculator {
+  margin-top: 70px;
+  background: var(--bg-tool);
+  padding: 35px;
+  border-radius: 22px;
+}
+
+.calculator h2 {
+  color: var(--accent);
+}
+
+.calculator input,
+.calculator select,
+.calculator button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.calculator button {
+  background: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+body.dark input,
+body.dark select {
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+}
+
+
+@media (max-width: 900px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.disclaimer-bar {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 50px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255,255,255,0.25);
+}
+
+.disclaimer-track {
+  display: flex;
+  width: max-content;
+  animation: nutritionTicker 22s linear infinite;
+}
+
+.disclaimer-track span {
+  white-space: nowrap;
+  padding-right: 120px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+ 
+@keyframes nutritionTicker {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+if (!localStorage.getItem("username")) {
+  window.location.href = "care.html";
+}
+</script>
+
+
+<div class="navbar">
+  <img src="logo.png" alt="PawPal">
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li class="toggle" onclick="toggleTheme()">🌙</li>
+    <li id="logout" onclick="logout()">Logout</li>
+  </ul>
+</div>
+
+<div class="container">
+
+<h1>Pet Nutrition 🍖</h1>
+<p class="intro">
+  Proper nutrition builds strong muscles, healthy digestion,
+  better immunity, and a longer life for your pet.
+</p>
+
+<div class="info-grid">
+
+
+<div class="info-box">
+<h2>High Quality Protein</h2>
+
+<p>Protein is the most important nutrient in a dog’s and cat’s diet because it supports every major system in the body. Muscles, organs, skin, hair, enzymes, hormones, and immune cells are all built from protein. When pets do not receive enough usable protein, their bodies begin to break down muscle tissue to meet basic needs, leading to weakness, poor coat quality, and reduced immunity over time.</p>
+
+<p>High-quality protein is defined by its amino acid composition and digestibility, not just by the percentage listed on food labels. Proteins made from animal sources such as chicken, fish, eggs, and lamb naturally contain all essential amino acids in the correct balance for pets. These proteins are easier to digest and allow the body to absorb and utilize nutrients efficiently, resulting in better energy levels and less digestive waste.</p>
+
+<p>Low-quality proteins often come from heavily processed plant sources or unnamed meat by-products. While they may increase the crude protein number on packaging, they provide fewer usable amino acids and place additional strain on the digestive system. Poor protein quality is commonly linked to skin allergies, dull coats, irregular stools, and long-term nutritional deficiencies.</p>
+
+<p>Dogs can adapt to a variety of diets, but they thrive best when animal-based proteins form the core of their nutrition. Cats, however, are obligate carnivores and depend entirely on animal protein to survive. Nutrients such as taurine and arginine, which are critical for heart, vision, and liver function, are naturally present only in animal tissues and cannot be adequately replaced by plant sources.</p>
+
+<p>As pets age, protein quality becomes even more important. Puppies and kittens require protein for growth and development, adults need it for maintenance and immune strength, and senior pets depend on highly digestible protein to preserve muscle mass and mobility. Modern research shows that healthy pets do not need reduced protein with age—rather, they need better-quality protein sources to support longevity and overall well-being.</p>
+</div>
+
+
+<div class="info-box">
+<h2>Fresh Water</h2>
+
+<p>Fresh, clean water is the most essential nutrient for dogs and cats, yet it is often the most overlooked. A pet’s body is made up of more than 60 percent water, and every major biological function—from digestion and circulation to temperature regulation—depends on proper hydration. Even mild dehydration can affect energy levels, appetite, and organ efficiency long before visible symptoms appear.</p>
+
+<p>Water plays a critical role in transporting nutrients throughout the body and removing toxins through the kidneys and liver. Without adequate water intake, waste products accumulate in the bloodstream, increasing stress on vital organs. This is especially important for pets consuming high-protein diets.</p>
+
+<p>Dogs and cats require constant access to fresh water, not stagnant or previously stored water. Over time, standing water can collect bacteria, dust, saliva residue, and food particles that discourage drinking and may lead to gastrointestinal issues. Clean water bowls should be washed daily, and water should be refreshed multiple times a day, particularly in warm weather.</p>
+
+<p>The quality of water is just as important as the quantity. Drinking water should be clean, odor-free, and safe for human consumption. Water containing excess minerals, chemicals, or contaminants may cause long-term health issues when consumed daily. Whenever possible, filtered or properly treated water is the safest choice for supporting long-term health and vitality in pets.</p>
+
+<p>Proper hydration is closely linked to joint health, digestion, and temperature control. Water lubricates joints, softens food for easier digestion, and helps regulate body heat through panting and evaporation. Active pets, puppies, senior animals, and pets living in hot or humid climates require increased water intake to maintain balance and prevent heat-related stress.</p>
+</div>
+
+
+<div class="info-box">
+<h2>Avoid Human Food</h2>
+
+<p>Many human foods may seem harmless or even healthy, but they can be dangerous for dogs and cats. A pet’s digestive system is very different from that of humans, and foods that are safe for people can cause toxicity, digestive upset, or long-term organ damage in pets.</p>
+
+<p>Foods high in salt, sugar, spices, and artificial additives place unnecessary stress on a pet’s kidneys, liver, and pancreas.</p>
+
+<p>Chocolate, onions, garlic, grapes, raisins, alcohol, caffeine, and foods containing xylitol can cause symptoms ranging from vomiting and diarrhea to seizures, organ failure, and even death.</p>
+
+<p>Cooked bones and fatty leftovers are also harmful and can cause choking, internal injuries, or pancreatitis.</p>
+
+<p>The safest and healthiest choice is to feed pets a balanced diet specifically formulated for their species, age, and activity level.</p>
+</div>
+
+
+<div class="info-box">
+<h2>Age-Based Diet</h2>
+
+<p>A pet’s nutritional needs change significantly with age, and feeding the same diet throughout life can lead to deficiencies or health problems.</p>
+
+<p>Puppies and kittens require high-quality protein and fats for growth and development.</p>
+
+<p>Adult pets need balanced nutrition for maintenance and immunity.</p>
+
+<p>Senior pets require digestible protein to preserve muscle mass and mobility.</p>
+
+<p>Age-based nutrition supports comfort, longevity, and quality of life.</p>
+</div>
+
+</div>
+
+
+<div class="calculator">
+<h2>Protein Calculator 🧮</h2>
+
+<select id="petType">
+  <option value="dog">Dog</option>
+  <option value="cat">Cat</option>
+</select>
+
+<input type="number" id="weight" placeholder="Pet weight (kg)">
+
+<button onclick="calculateProtein()">Calculate Protein</button>
+<p id="result"></p>
+</div>
+
+</div>
+<div class="disclaimer-bar">
+  <div class="disclaimer-track">
+    <span>
+      ⚠️ Nutrition information is for educational purposes only and does not replace professional veterinary advice.⚠️
+    </span>
+  </div>
+</div>
+
+<script>
+function calculateProtein() {
+  const type = petType.value;
+  const w = weight.value;
+  if (!w) return alert("Please enter pet weight");
+  result.innerText = "Daily protein needed: " + (type === "dog" ? w * 5 : w * 6) + " grams";
+}
+
+function logout() {
+  localStorage.removeItem("username");
+  window.location.href = "care.html";
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+}
+
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+</script>
+
+</body>
+</html>

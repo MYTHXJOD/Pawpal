@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawPal Booking</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins,sans-serif;
+}
+
+body{
+  background:#f4f7fb;
+  min-height:100vh;
+}
+
+.navbar{
+  padding:15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:linear-gradient(135deg,#00b09b,#96c93d);
+}
+
+.logo{
+  color:white;
+  font-size:26px;
+  font-weight:bold;
+}
+
+.home-btn{
+  text-decoration:none;
+  color:white;
+  font-weight:600;
+}
+
+.booking-container{
+  max-width:1100px;
+  margin:40px auto;
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.booking-header{
+  background:#009879;
+  color:white;
+  text-align:center;
+  padding:25px;
+}
+
+.booking-header h1{
+  margin-bottom:10px;
+}
+
+.steps{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  padding:20px;
+  flex-wrap:wrap;
+}
+
+.step{
+  padding:10px 18px;
+  border-radius:30px;
+  background:#eaeaea;
+  font-weight:600;
+}
+
+.step.active{
+  background:#009879;
+  color:white;
+}
+
+.booking-content{
+  padding:40px;
+}
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+h2{
+  color:#009879;
+  margin-bottom:20px;
+}
+
+.form-group{
+  margin-bottom:18px;
+}
+
+label{
+  display:block;
+  margin-bottom:8px;
+  font-weight:600;
+}
+
+input,
+select,
+textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:10px;
+}
+
+textarea{
+  resize:none;
+  height:100px;
+}
+
+.time-slots{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:12px;
+  margin-top:15px;
+}
+
+.slot{
+  background:#eef7f4;
+  border:2px solid #009879;
+  border-radius:10px;
+  padding:12px;
+  text-align:center;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.slot:hover{
+  background:#009879;
+  color:white;
+}
+
+.slot.selected{
+  background:#009879;
+  color:white;
+}
+
+.btn-area{
+  margin-top:30px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.btn{
+  border:none;
+  padding:12px 25px;
+  border-radius:10px;
+  cursor:pointer;
+  color:white;
+  font-size:16px;
+}
+
+.next-btn{
+  background:#009879;
+}
+
+.back-btn{
+  background:#777;
+}
+
+.summary-box{
+  background:#eef7f4;
+  padding:25px;
+  border-radius:15px;
+  line-height:2;
+}
+
+.payment-method{
+  display:grid;
+  gap:15px;
+}
+
+.pay-card{
+  border:2px solid #009879;
+  border-radius:12px;
+  padding:15px;
+  cursor:pointer;
+}
+
+.pay-card.selected{
+  background:#009879;
+  color:white;
+}
+
+.success{
+  text-align:center;
+  padding:40px;
+}
+
+.success h1{
+  color:#009879;
+  margin-bottom:20px;
+}
+
+.booking-id{
+  font-size:22px;
+  font-weight:bold;
+  color:#007bff;
+  margin:20px 0;
+}
+
+@media(max-width:768px){
+
+.booking-content{
+  padding:20px;
+}
+
+.btn-area{
+  flex-direction:column;
+  gap:10px;
+}
+
+.btn{
+  width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="logo">🐾 PawPal Booking</div>
+  <a href="home.html" class="home-btn">Home</a>
+</div>
+
+<div class="booking-container">
+
+<div class="booking-header">
+  <h1>Pet Service Booking</h1>
+  <p>Book trusted pet care services in minutes</p>
+</div>
+
+<div class="steps">
+  <div class="step active" id="s1">1. Service</div>
+  <div class="step" id="s2">2. Date & Time</div>
+  <div class="step" id="s3">3. Information</div>
+  <div class="step" id="s4">4. Payment</div>
+  <div class="step" id="s5">5. Confirmation</div>
+</div>
+
+<div class="booking-content">
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<h2>Select Service</h2>
+
+<div class="form-group">
+
+<label>Service</label>
+
+<select id="service">
+
+<option value="Daily Dog Walking">
+Daily Dog Walking - ₹500
+</option>
+
+<option value="Overnight Care">
+Overnight Care - ₹1000
+</option>
+
+<option value="Vacation Care">
+Vacation Care - ₹2500
+</option>
+
+</select>
+
+</div>
+
+<div class="btn-area">
+<div></div>
+<button class="btn next-btn" onclick="nextPage(2)">
+Next
+</button>
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<h2>Select Date & Time</h2>
+
+<div class="form-group">
+<label>Select Date</label>
+<input type="date" id="bookingDate">
+</div>
+
+<div class="form-group">
+
+<label>Select Time Slot</label>
+
+<div class="time-slots">
+
+<div class="slot" onclick="selectTime(this)">
+09:00 AM
+</div>
+
+<div class="slot" onclick="selectTime(this)">
+10:00 AM
+</div>
+
+<div class="slot" onclick="selectTime(this)">
+11:00 AM
+</div>
+
+<div class="slot" onclick="selectTime(this)">
+12:00 PM
+</div>
+
+<div class="slot" onclick="selectTime(this)">
+01:00 PM
+</div>
+
+<div class="slot" onclick="selectTime(this)">
+02:00 PM
+</div>
+
+<div class="slot" onclick="selectTime(this)">
+03:00 PM
+</div>
+
+<div class="slot" onclick="selectTime(this)">
+04:00 PM
+</div>
+
+</div>
+
+</div>
+
+<div class="btn-area">
+
+<button class="btn back-btn"
+onclick="nextPage(1)">
+Back
+</button>
+
+<button class="btn next-btn"
+onclick="nextPage(3)">
+Next
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<h2>Customer Information</h2>
+
+<div class="form-group">
+<label>First Name</label>
+<input type="text" id="firstName" placeholder="Enter first name">
+</div>
+
+<div class="form-group">
+<label>Last Name</label>
+<input type="text" id="lastName" placeholder="Enter last name">
+</div>
+
+<div class="form-group">
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="Enter phone number">
+</div>
+
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter email">
+</div>
+
+<div class="form-group">
+<label>Pet Name</label>
+<input type="text" id="petName" placeholder="Enter pet name">
+</div>
+
+<div class="form-group">
+<label>Additional Notes</label>
+<textarea id="notes" placeholder="Any special instructions?"></textarea>
+</div>
+
+<div class="btn-area">
+
+<button class="btn back-btn"
+onclick="nextPage(2)">
+Back
+</button>
+
+<button class="btn next-btn"
+onclick="showSummary()">
+Continue
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+
+<h2>Booking Summary</h2>
+
+<div class="summary-box">
+
+<p><strong>Service:</strong>
+<span id="sumService"></span></p>
+
+<p><strong>Date:</strong>
+<span id="sumDate"></span></p>
+
+<p><strong>Time:</strong>
+<span id="sumTime"></span></p>
+
+<p><strong>Customer:</strong>
+<span id="sumName"></span></p>
+
+<p><strong>Pet Name:</strong>
+<span id="sumPet"></span></p>
+
+<p><strong>Total Price:</strong>
+₹<span id="sumPrice"></span></p>
+
+</div>
+
+<br>
+
+<h2>Select Payment Method</h2>
+
+<div class="payment-method">
+
+<div class="pay-card"
+onclick="selectPayment(this,'UPI')">
+📱 UPI Payment
+</div>
+
+<div class="pay-card"
+onclick="selectPayment(this,'Card')">
+💳 Debit / Credit Card
+</div>
+
+<div class="pay-card"
+onclick="selectPayment(this,'Net Banking')">
+🏦 Net Banking
+</div>
+
+</div>
+
+<div class="btn-area">
+
+<button class="btn back-btn"
+onclick="nextPage(3)">
+Back
+</button>
+
+<button class="btn next-btn"
+onclick="confirmBooking()">
+Pay & Confirm
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page" id="page5">
+
+<div class="success">
+
+<h1>✅ Booking Successful</h1>
+
+<p>
+Thank you for choosing PawPal.
+</p>
+
+<div class="booking-id"
+id="bookingId">
+</div>
+
+<p>
+Your booking has been confirmed.
+</p>
+
+<br>
+
+<a href="home.html">
+<button class="btn next-btn">
+Back To Home
+</button>
+</a>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+let selectedTime = "";
+let selectedPayment = "";
+
+function nextPage(pageNumber){
+
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page"+pageNumber).classList.add("active");
+
+  document.querySelectorAll(".step").forEach(step=>{
+    step.classList.remove("active");
+  });
+
+  if(pageNumber===1) document.getElementById("s1").classList.add("active");
+  if(pageNumber===2) document.getElementById("s2").classList.add("active");
+  if(pageNumber===3) document.getElementById("s3").classList.add("active");
+  if(pageNumber===4) document.getElementById("s4").classList.add("active");
+  if(pageNumber===5) document.getElementById("s5").classList.add("active");
+}
+
+function selectTime(el){
+
+  document.querySelectorAll(".slot").forEach(slot=>{
+    slot.classList.remove("selected");
+  });
+
+  el.classList.add("selected");
+  selectedTime = el.innerText;
+}
+
+function selectPayment(el,type){
+
+  document.querySelectorAll(".pay-card").forEach(card=>{
+    card.classList.remove("selected");
+  });
+
+  el.classList.add("selected");
+  selectedPayment = type;
+}
+
+function showSummary(){
+
+  const service = document.getElementById("service").value;
+  const date = document.getElementById("bookingDate").value;
+  const first = document.getElementById("firstName").value;
+  const last = document.getElementById("lastName").value;
+  const pet = document.getElementById("petName").value;
+
+  if(!date){
+    alert("Please select date");
+    return;
+  }
+
+  if(!selectedTime){
+    alert("Please select time slot");
+    return;
+  }
+
+  if(!first || !last){
+    alert("Please enter your name");
+    return;
+  }
+
+  let price = 500;
+
+  if(service==="Overnight Care") price=1000;
+  if(service==="Vacation Care") price=2500;
+
+  document.getElementById("sumService").innerText = service;
+  document.getElementById("sumDate").innerText = date;
+  document.getElementById("sumTime").innerText = selectedTime;
+  document.getElementById("sumName").innerText = first+" "+last;
+  document.getElementById("sumPet").innerText = pet;
+  document.getElementById("sumPrice").innerText = price;
+
+  nextPage(4);
+}
+
+
+async function confirmBooking(){
+
+  if(!selectedPayment){
+    alert("Select payment method");
+    return;
+  }
+
+  const service =
+    document.getElementById("service").value;
+
+  let amount = 500;
+
+  if(service === "Overnight Care")
+    amount = 1000;
+
+  if(service === "Vacation Care")
+    amount = 2500;
+
+  const response = await fetch("/create-order",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({
+      amount
+    })
+  });
+
+  const order = await response.json();
+
+  const options = {
+
+    key: "rzp_test_SyoHJLM0ZvpbqQ",
+
+    amount: order.amount,
+
+    currency: "INR",
+
+    name: "PawPal",
+
+    description: service,
+
+    order_id: order.id,
+
+    handler: function(){
+
+      const bookingId =
+      "PP" + Math.floor(Math.random()*1000000);
+
+      document.getElementById("bookingId").innerText =
+      "Booking ID : " + bookingId;
+
+      nextPage(5);
+
+    }
+
+  };
+
+  const rzp = new Razorpay(options);
+
+  rzp.open();
+
+}
+
+
+
+/* Auto-select service from URL */
+
+const params = new URLSearchParams(window.location.search);
+const serviceParam = params.get("service");
+
+if(serviceParam==="walking"){
+  document.getElementById("service").value =
+  "Daily Dog Walking";
+}
+
+if(serviceParam==="overnight"){
+  document.getElementById("service").value =
+  "Overnight Care";
+}
+
+if(serviceParam==="vacation"){
+  document.getElementById("service").value =
+  "Vacation Care";
+}
+
+</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>

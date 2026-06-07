@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Lifestyle - PawPal</title>
+
+<style>
+
+:root {
+  --accent: #009879;
+  --bg-card: rgba(255,255,255,0.94);
+  --bg-tool: rgba(238,247,244,0.94);
+  --text-main: #1f2d2b;
+  --text-muted: #5f6f6c;
+}
+
+
+body.dark {
+  --bg-card: rgba(22,41,38,0.92);
+  --bg-tool: rgba(29,53,49,0.92);
+  --text-main: #e8f2ef;
+  --text-muted: #a8c3bc;
+}
+
+
+body {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  color: var(--text-main);
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("Ldogu.png") center/cover no-repeat fixed;
+}
+
+
+.navbar {
+  padding: 16px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+}
+
+.navbar img {
+  height: 60px;
+  border-radius: 50%;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+}
+
+.toggle {
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#logout {
+  background: red;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+h1, h2 {
+  text-align: center;
+  color: var(--accent);
+}
+
+.intro {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 50px;
+  line-height: 1.6;
+  color: #e9f5f2;
+}
+
+
+.info-box {
+  background: var(--bg-card);
+  padding: 30px;
+  border-radius: 22px;
+  margin-bottom: 40px;
+}
+
+.tool {
+  background: var(--bg-tool);
+  padding: 30px;
+  border-radius: 22px;
+  margin-bottom: 50px;
+}
+
+p {
+  color: var(--text-muted);
+}
+
+
+.tool input,
+.tool select,
+.tool button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+}
+
+.tool button {
+  background: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.result {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.disclaimer-bar {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 40px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.disclaimer-text {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  font-size: 14px;
+  color: var(--text-muted);
+  animation: scrollText 22s linear infinite;
+}
+
+.exercise-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.exercise-list li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 18px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+
+.exercise-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+@media (min-width: 900px) {
+  .exercise-list {
+    columns: 2;
+    column-gap: 40px;
+  }
+}
+
+
+@keyframes scrollText {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+if (!localStorage.getItem("username")) {
+  window.location.href = "care.html";
+}
+</script>
+
+
+<div class="navbar">
+  <img src="logo.png" alt="PawPal">
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li class="toggle" onclick="toggleTheme()">🌙</li>
+    <li id="logout" onclick="logout()">Logout</li>
+  </ul>
+</div>
+
+<div class="container">
+
+  <h1>Pet Lifestyle 🐕🌿</h1>
+  <p class="intro">
+    A healthy lifestyle keeps pets active, mentally engaged,
+    emotionally balanced, and happy every day.
+  </p>
+
+
+  <div class="tool">
+    <h2>🕒 Daily Routine Planner</h2>
+
+    <select id="routinePet">
+      <option value="dog">Dog</option>
+      <option value="cat">Cat</option>
+    </select>
+
+    <select id="routineAge">
+      <option value="puppy">Puppy / Kitten</option>
+      <option value="adult">Adult</option>
+      <option value="senior">Senior</option>
+    </select>
+
+    <select id="routineActivity">
+      <option value="low">Low Activity</option>
+      <option value="medium">Moderate Activity</option>
+      <option value="high">High Activity</option>
+    </select>
+
+    <button onclick="generateRoutine()">Generate Routine</button>
+    <p class="result" id="routineResult"></p>
+  </div>
+
+
+  <div class="info-box">
+    <div class="info-box">
+  <h2>🎾 Exercise & Play</h2>
+
+  <ul class="exercise-list">
+    <li>
+      Regular exercise is essential for maintaining a healthy body weight and preventing obesity in pets. Daily physical activity helps burn excess calories, strengthens muscles, and reduces strain on joints and internal organs.
+    </li>
+
+    <li>
+      Exercise supports heart and lung health by improving circulation and oxygen flow. Active pets have better endurance and a lower risk of cardiovascular problems compared to inactive pets.
+    </li>
+
+    <li>
+      Playtime provides important mental stimulation. Interactive play challenges a pet’s mind, reduces boredom, and helps prevent destructive behaviors caused by frustration or lack of engagement.
+    </li>
+
+    <li>
+      Physical activity helps release built-up energy and stress. Pets that receive adequate exercise are generally calmer, more relaxed, and less likely to show anxiety-related behaviors.
+    </li>
+
+    <li>
+      Different pets require different types of exercise based on age, breed, and health. Puppies and kittens need short, frequent play sessions, while adult pets benefit from structured activities like walks, running, or interactive games.
+    </li>
+
+    <li>
+      Exercise strengthens the bond between pets and their owners. Shared activities such as walking, playing fetch, or interactive toys build trust, improve communication, and increase emotional connection.
+    </li>
+
+    <li>
+      Indoor play is especially important for pets with limited outdoor access. Toys, puzzles, and controlled indoor games help maintain activity levels when outdoor exercise is not possible.
+    </li>
+
+    <li>
+      Consistent exercise improves digestion and sleep quality. Active pets tend to have better appetite regulation and more restful sleep patterns.
+    </li>
+  </ul>
+</div>
+
+
+  <div class="tool">
+    <h2>🏃 Activity Recommendation</h2>
+
+    <select id="playPet">
+      <option value="dog">Dog</option>
+      <option value="cat">Cat</option>
+    </select>
+
+    <select id="playAge">
+      <option value="young">Young</option>
+      <option value="adult">Adult</option>
+      <option value="senior">Senior</option>
+    </select>
+
+    <button onclick="recommendPlay()">Get Recommendation</button>
+    <p class="result" id="playResult"></p>
+  </div>
+
+
+  <div class="info-box">
+  <h2>🛏️ Comfort & Home Environment</h2>
+
+  <ul class="exercise-list">
+    <li>
+      A comfortable home environment provides pets with a sense of safety and stability. Pets thrive in spaces where they feel secure, relaxed, and free from constant stress or disruption.
+    </li>
+
+    <li>
+      Providing a designated resting area helps pets relax and sleep properly. A quiet, clean, and soft sleeping space supports better sleep quality and overall physical recovery.
+    </li>
+
+    <li>
+      Temperature control is essential for pet comfort. Pets are sensitive to extreme heat and cold, and a well-ventilated, climate-appropriate environment helps prevent heat stress or hypothermia.
+    </li>
+
+    <li>
+      Clean living spaces reduce the risk of infections and allergies. Regular cleaning of bedding, bowls, toys, and floors helps minimize bacteria, parasites, and allergens.
+    </li>
+
+    <li>
+      Safe surroundings protect pets from accidental injuries. Removing sharp objects, toxic plants, exposed wires, and small swallowable items creates a safer home environment.
+    </li>
+
+    <li>
+      Consistent routines improve emotional comfort. Predictable feeding times, play schedules, and rest periods reduce anxiety and help pets feel more secure.
+    </li>
+
+    <li>
+      Environmental enrichment improves mental well-being. Toys, scratching posts, climbing areas, and interactive elements prevent boredom and encourage natural behaviors.
+    </li>
+
+    <li>
+      Proper lighting and low noise levels support calm behavior. Excessive noise or poor lighting can cause stress, restlessness, and disrupted sleep patterns in pets.
+    </li>
+  </ul>
+</div>
+
+
+
+  <div class="disclaimer-bar">
+    <div class="disclaimer-text">
+      ⚠️ Lifestyle guidance supports overall well-being and complements proper nutrition and veterinary care.⚠️
+    </div>
+  </div>
+
+</div>
+
+<script>
+function generateRoutine() {
+  const pet = routinePet.value;
+  const age = routineAge.value;
+  const activity = routineActivity.value;
+
+  let text = pet === "dog"
+    ? "2 meals · " + (activity === "high" ? "2 long walks · " : "1–2 walks · ")
+    : "2–3 small meals · indoor play · ";
+
+  text += age === "senior" ? "extra rest" : "play sessions";
+  routineResult.innerText = text;
+}
+
+function recommendPlay() {
+  playResult.innerText =
+    playPet.value === "dog"
+    ? "45–90 min daily activity with walks & games"
+    : "20–40 min play using climbing & chase toys";
+}
+
+function logout() {
+  localStorage.removeItem("username");
+  window.location.href = "care.html";
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+}
+
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+</script>
+
+</body>
+</html>

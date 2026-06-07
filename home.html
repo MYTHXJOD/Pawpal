@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawPal - Home</title>
+
+
+<style>
+
+:root {
+  --bg-light: #f4f7fb;
+  --bg-dark: #121212;
+  --card-light: #ffffff;
+  --card-dark: #1f1f1f;
+  --text-light: #333;
+  --text-dark: #f1f1f1;
+  --primary: #009879;
+}
+
+/* ================= BODY ================= */
+
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+
+  background:
+  linear-gradient(
+    rgba(0,0,0,.35),
+    rgba(0,0,0,.35)
+  ),
+  url("backdogcat.jpg");
+
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+
+  color:var(--text-light);
+  transition:.3s;
+}
+
+body.dark{
+  background:
+  linear-gradient(
+    rgba(0,0,0,.65),
+    rgba(0,0,0,.65)
+  ),
+  url("backdogcat.jpg");
+
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+
+  color:var(--text-dark);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+  padding:14px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:linear-gradient(135deg,#00b09b,#96c93d);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+}
+
+.logo{
+  height:80px;
+  width:80px;
+  object-fit:contain;
+  border-radius:50%;
+}
+
+.navbar ul{
+  display:flex;
+  gap:22px;
+  list-style:none;
+  align-items:center;
+}
+
+.navbar a{
+  text-decoration:none;
+  color:white;
+  font-weight:600;
+}
+
+.toggle{
+  cursor:pointer;
+  font-size:20px;
+}
+
+#logout{
+  background:red;
+  padding:6px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  color:white;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+  padding:60px 20px;
+  text-align:center;
+  color:white;
+}
+
+#welcome{
+  font-size:32px;
+  font-weight:bold;
+}
+
+.hero p{
+  font-size:18px;
+}
+
+/* ================= SERVICES ================= */
+
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+  padding:30px;
+}
+
+.service-card{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;
+  padding:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+  transition:all .3s ease;
+}
+
+.service-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+body.dark .service-card{
+  background:rgba(25,25,25,.92);
+}
+
+.service-card img{
+  width:100%;
+  border-radius:15px;
+}
+
+.service-card h2{
+  margin:15px 0 5px;
+  color:var(--primary);
+}
+
+.service-card p{
+  line-height:1.6;
+  opacity:.85;
+}
+
+.service-card button{
+  margin-top:10px;
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:12px;
+  background:#007bff;
+  color:white;
+  cursor:pointer;
+}
+
+/* ================= PREMIUM TITLE ================= */
+
+.services-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:25px;
+  font-size:60px;
+  font-weight:700;
+  color:#009879;
+  margin-bottom:20px;
+}
+
+.services-title::before,
+.services-title::after{
+  content:"";
+  flex:1;
+  height:3px;
+  background:#00c896;
+  border-radius:20px;
+}
+
+.services-subtitle{
+  text-align:center;
+  max-width:700px;
+  margin:auto;
+  margin-bottom:50px;
+  color:white;
+  font-size:18px;
+  line-height:1.6;
+}
+
+/* ================= DARK MODE ================= */
+
+body.dark .services-title{
+  color:white;
+}
+
+body.dark .services-title::before,
+body.dark .services-title::after{
+  background:#00e6c3;
+}
+
+</style>
+
+
+</head>
+
+<body>
+
+
+<div class="navbar">
+  <div class="brand">
+    <img src="logo.png" class="logo" alt="PawPal Logo">
+  </div>
+
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li class="toggle" onclick="toggleTheme()">🌙</li>
+    <li id="logout" onclick="logout()">Logout</li>
+  </ul>
+</div>
+<div class="wave"></div>
+
+
+<div class="hero">
+  <div id="welcome"></div>
+  <p>We care for your pets like family ❤️</p>
+</div>
+
+
+<div class="services">
+
+
+  <div class="service-card">
+    <img src="dog1.png">
+    <h2>Pet Health</h2>
+    <a href="health.html" style="text-decoration:none">
+      <button>Learn More</button>
+    </a>
+  </div>
+
+
+  <div class="service-card">
+    <img src="dog2.png">
+    <h2>Nutrition Tips</h2>
+    <a href="nutrition.html" style="text-decoration:none">
+      <button>Learn More</button>
+    </a>
+  </div>
+
+
+  <div class="service-card">
+    <img src="dog3.png">
+    <h2>Pet Lifestyle</h2>
+    <a href="lifestyle.html" style="text-decoration:none">
+      <button>Learn More</button>
+    </a>
+  </div>
+
+</div>
+
+<!-- PREMIUM PET SERVICES -->
+
+<section style="padding:70px 30px;">
+
+<h1 class="services-title">
+  Premium Pet Services
+</h1>
+
+  <p class="services-subtitle">
+    Trusted care services designed to keep your pets healthy,
+    active, comfortable, and safe whenever you need extra help.
+  </p>
+
+  <div class="services">
+
+    <div class="service-card">
+      <img src="walkdog.png" alt="Dog Walking">
+
+      <h2>Daily Dog Walking</h2>
+
+      <p>
+        Daily exercise improves physical fitness,
+        mental stimulation, and overall happiness.
+      </p>
+
+      <button onclick="window.location.href='booking.html?service=walking'">
+      Book Now
+</button>
+    </div>
+
+    <div class="service-card">
+      <img src="overnightcare.png" alt="Overnight Care">
+
+      <h2>Overnight Care</h2>
+
+      <p>
+        Professional overnight supervision to keep
+        your pet comfortable and secure.
+      </p>
+
+      <button onclick="window.location.href='booking.html?service=overnight'">
+      Book Now
+</button>
+    </div>
+
+    <div class="service-card">
+      <img src="vactioncare.png" alt="Vacation Care">
+
+      <h2>Vacation Care</h2>
+
+      <p>
+        Long-term care while you're away
+        on vacation or business trips.
+      </p>
+
+      <button onclick="window.location.href='booking.html?service=vacation'">
+      Book Now
+</button>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+const username = localStorage.getItem("username");
+if (!username) window.location.href = "care.html";
+
+document.getElementById("welcome").innerText =
+  "Welcome, " + username + " 👋";
+
+function logout() {
+  localStorage.removeItem("username");
+  window.location.href = "care.html";
+}
+
+function applyTheme() {
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+}
+
+applyTheme();
+</script>
+
+</body>
+</html>

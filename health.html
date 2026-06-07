@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Health - PawPal</title>
+
+<style>
+
+:root {
+  --accent: #009879;
+
+  
+  --text-main: #e8f2ef;
+  --text-muted: #cfe7e0;
+}
+
+body.dark {
+  --text-main: #e8f2ef;
+  --text-muted: #b9d8d1;
+}
+
+
+body {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  background:
+    linear-gradient(
+      rgba(15, 31, 28, 0.78),
+      rgba(15, 31, 28, 0.78)
+    ),
+    url("Hdoguu.png") center / cover fixed no-repeat;
+  color: var(--text-main);
+  transition: background 0.3s, color 0.3s;
+}
+
+
+.navbar {
+  padding: 16px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+}
+
+.navbar img {
+  height: 60px;
+  border-radius: 50%;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+}
+
+.toggle {
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#logout {
+  background: red;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #2fd6b5;
+}
+
+.intro {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 50px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+p {
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+
+.info-box {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 30px;
+  border-radius: 22px;
+  margin-bottom: 40px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+  color: #1f2d2b;
+}
+
+.info-box p {
+  color: #4f5f5c;
+}
+
+
+.tool {
+  background: rgba(238, 247, 244, 0.94);
+  padding: 30px;
+  border-radius: 22px;
+  margin-bottom: 50px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+  color: #1f2d2b;
+}
+
+.tool h2 {
+  margin-bottom: 15px;
+}
+
+.tool input,
+.tool select,
+.tool button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+}
+
+.tool button {
+  background: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.result {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+
+.checkbox-group label {
+  display: block;
+  margin: 6px 0;
+}
+
+
+body.dark .info-box {
+  background: rgba(22, 41, 38, 0.92);
+  color: #e8f2ef;
+}
+
+body.dark .info-box p {
+  color: #b9d8d1;
+}
+
+body.dark .tool {
+  background: rgba(29, 53, 49, 0.92);
+  color: #e8f2ef;
+}
+
+body.dark input,
+body.dark select {
+  background: #1b2f2b;
+  color: white;
+  border: 1px solid #3a5f58;
+}
+
+.disclaimer {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-top: 30px;
+  text-align: center;
+}
+
+
+.disclaimer-bar {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 50px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255,255,255,0.25);
+}
+
+.disclaimer-track {
+  display: flex;
+  width: max-content;
+  animation: healthTicker 22s linear infinite;
+}
+
+.disclaimer-track span {
+  white-space: nowrap;
+  padding-right: 120px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+
+@keyframes healthTicker {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+.disclaimer-bar:hover .disclaimer-track {
+  animation-play-state: paused;
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+if (!localStorage.getItem("username")) {
+  window.location.href = "care.html";
+}
+</script>
+
+<div class="navbar">
+  <img src="logo.png" alt="PawPal">
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li class="toggle" onclick="toggleTheme()">🌙</li>
+    <li id="logout" onclick="logout()">Logout</li>
+  </ul>
+</div>
+
+<div class="container">
+
+  <h1>🐶 Pet Health 🐱</h1>
+  <p class="intro">
+    Monitoring your pet’s health helps detect problems early, prevents long-term
+    disease, and improves quality of life.
+  </p>
+
+  <div class="info-box">
+    <h2>Understanding Pet Health</h2>
+    <p>Physical health begins with proper nutrition, clean water, and regular activity. A balanced diet provides the nutrients required to maintain organs, muscles, bones, and the immune system, while hydration supports digestion, circulation, and toxin removal. Regular movement keeps joints flexible, supports heart health, and prevents obesity, which is one of the leading causes of long-term health problems in pets.</p>
+    <p>Pet health is not defined by the absence of disease alone, but by the overall balance of physical, mental, and emotional well-being. A healthy pet shows steady energy levels, normal appetite, clear eyes, healthy skin and coat, regular digestion, and stable behavior. Small changes in these areas often appear long before serious illness develops, making daily observation one of the most important aspects of responsible pet care.</p>
+    <p>Mental and emotional health play an equally important role in a pet’s overall well-being. Pets that experience boredom, stress, or isolation may develop behavioral issues such as aggression, excessive barking, destructive habits, or loss of appetite. Mental stimulation through play, training, social interaction, and a predictable routine helps reduce anxiety and promotes emotional stability.</p>
+    <p>Understanding pet health means recognizing that care is a daily responsibility, not only a response to illness. Consistent nutrition, hydration, emotional support, preventive care, and attention to subtle changes allow pets to live longer, healthier, and more comfortable lives. When all aspects of health are addressed together, pets are better equipped to thrive at every stage of life.</p>
+    <p>Environmental factors also influence pet health. Clean living spaces, safe sleeping areas, proper grooming, and protection from extreme temperatures reduce the risk of infections, skin problems, and injuries. Exposure to toxins, unsafe foods, and unsanitary conditions can quietly compromise health over time, even if the pet appears normal at first.</p>
+    <p>Preventive care is the foundation of long-term pet health. Routine vaccinations, parasite control, dental care, and regular veterinary checkups help detect potential problems early, when they are easier and less costly to treat. Many serious conditions, including kidney disease, heart issues, and diabetes, develop gradually and may not show obvious symptoms in the early stages.</p>
+</div>
+
+  <div class="tool">
+    <h2>🩺 Symptom Checker</h2>
+
+    <select id="symPet">
+      <option value="dog">Dog</option>
+      <option value="cat">Cat</option>
+    </select>
+
+    <div class="checkbox-group">
+      <label><input type="checkbox"> Loss of appetite</label>
+      <label><input type="checkbox"> Vomiting</label>
+      <label><input type="checkbox"> Diarrhea</label>
+      <label><input type="checkbox"> Lethargy</label>
+      <label><input type="checkbox"> Skin itching</label>
+    </div>
+
+    <button onclick="checkSymptoms()">Check Health</button>
+    <p class="result" id="symResult"></p>
+  </div>
+
+  <div class="info-box">
+    <h2>Preventive Care & Vaccination</h2>
+    <p>Timely vaccination is especially important for puppies and kittens, whose immune systems are still developing. During early life, pets are more vulnerable to infections, and missing or delaying vaccines can leave them unprotected during a critical period. Adult pets also require booster vaccinations to maintain immunity, as protection can decrease over time.</p>
+    <p>Preventive care is the most effective way to protect pets from serious illness and avoid unnecessary suffering later in life. Rather than treating disease after it develops, preventive care focuses on reducing risk, strengthening immunity, and identifying health issues early. Pets that receive consistent preventive care tend to live longer, healthier lives with fewer medical emergencies.</p>
+    <p>Vaccination plays a critical role in protecting pets from highly contagious and potentially life-threatening diseases. Vaccines work by training the immune system to recognize and fight specific infections before they can cause serious harm. Core vaccinations help protect against diseases that spread easily and can be fatal, while non-core vaccines are recommended based on a pet’s lifestyle, environment, and exposure risk.</p>  
+    <p>Preventive care extends beyond vaccinations and includes regular parasite control. Fleas, ticks, worms, and mosquitoes can transmit diseases, cause anemia, skin infections, and internal organ damage. Many pets may carry parasites without obvious symptoms, which is why routine prevention is safer than waiting for signs of illness to appear.</p>
+    <p>Routine veterinary checkups are a key part of preventive care. Physical exams, weight monitoring, dental checks, and basic screenings help detect early changes in health that are not always visible at home. Conditions such as dental disease, kidney problems, heart issues, and diabetes often develop slowly and can be managed more effectively when identified early.</p>
+    <p>Preventive care is not a one-time effort but a continuous commitment throughout a pet’s life. By maintaining proper vaccination schedules, parasite prevention, and regular health evaluations, pet parents reduce the risk of serious disease, lower long-term medical costs, and provide their pets with a safer, more comfortable quality of life.</p>
+</div>
+
+  <div class="tool">
+    <h2>💉 Vaccination Schedule</h2>
+
+    <select id="vacPet">
+      <option value="dog">Dog</option>
+      <option value="cat">Cat</option>
+    </select>
+
+    <input type="number" id="vacAge" placeholder="Pet age (months/years)">
+
+    <button onclick="checkVaccine()">Check Vaccines</button>
+    <p class="result" id="vacResult"></p>
+  </div>
+
+  <div class="info-box">
+    <h2>Health Monitoring</h2>
+    <p>Health monitoring is the practice of regularly observing a pet’s physical condition, behavior, and daily habits to detect changes early. Pets cannot communicate discomfort the way humans do, so subtle signs are often the first indication that something is wrong. Early detection through consistent monitoring can prevent minor issues from developing into serious health problems.</p>
+    <p>Daily habits such as eating, drinking, sleeping, and activity levels provide valuable insight into a pet’s health. Changes in appetite, water intake, energy, or bathroom routines may signal digestive issues, infections, pain, or underlying medical conditions. Even gradual changes should be taken seriously, as many chronic illnesses develop slowly and quietly.</p>
+    <p>Physical signs are another important part of health monitoring. A healthy pet typically has clear eyes, clean ears, a shiny coat, healthy skin, and normal breathing. Symptoms such as excessive scratching, hair loss, bad breath, limping, coughing, or unexplained weight changes should not be ignored, even if the pet appears otherwise active.</p>
+    <p>Behavioral changes often reflect health concerns before physical symptoms appear. Increased aggression, withdrawal, restlessness, excessive licking, or sudden anxiety may indicate pain, stress, or neurological issues. Monitoring behavior helps identify problems that may not be visible during routine veterinary visits.</p>
+    <p>Regular weight checks are a simple but powerful health monitoring tool. Sudden weight gain may indicate overeating or reduced activity, while unexplained weight loss can be an early sign of metabolic disease, dental problems, or organ dysfunction. Maintaining a stable, healthy weight reduces strain on joints, the heart, and internal organs.</p>
+    <p>Health monitoring works best when combined with regular veterinary checkups. Observations made at home help veterinarians identify patterns and make more accurate diagnoses. By staying attentive to small changes and responding early, pet parents play an active role in protecting their pet’s long-term health and overall quality of life.</p>
+</div>
+
+  <div class="tool">
+    <h2>📊 Health Risk Calculator</h2>
+
+    <input type="number" id="riskAge" placeholder="Age (years)">
+    <input type="number" id="riskWeight" placeholder="Weight (kg)">
+
+    <select id="riskActivity">
+      <option value="1">Low Activity</option>
+      <option value="2">Moderate Activity</option>
+      <option value="3">High Activity</option>
+    </select>
+
+    <button onclick="calculateRisk()">Calculate Risk</button>
+    <p class="result" id="riskResult"></p>
+  </div>
+
+  <div class="disclaimer-bar">
+  <div class="disclaimer-track">
+    <span>
+      ⚠️ Health information is for educational purposes only and does not replace professional veterinary advice.⚠️
+    </span>
+  </div>
+</div>
+
+</div>
+
+<script>
+function checkSymptoms() {
+  const count = document.querySelectorAll(".checkbox-group input:checked").length;
+  let msg = "Low concern – monitor at home.";
+  if (count >= 2) msg = "Moderate concern – consult a veterinarian.";
+  if (count >= 4) msg = "High concern – seek veterinary care immediately.";
+  document.getElementById("symResult").innerText = msg;
+}
+
+function checkVaccine() {
+  const age = document.getElementById("vacAge").value;
+  if (!age) return alert("Enter pet age");
+  document.getElementById("vacResult").innerText =
+    age < 4 ? "Core vaccines starting now."
+    : age < 12 ? "Booster vaccines recommended."
+    : "Annual booster and rabies check.";
+}
+
+function calculateRisk() {
+  const age = document.getElementById("riskAge").value;
+  const weight = document.getElementById("riskWeight").value;
+  const activity = document.getElementById("riskActivity").value;
+  if (!age || !weight) return alert("Fill all fields");
+  const score = age * 1 + weight * 0.5 - activity * 2;
+  document.getElementById("riskResult").innerText =
+    score > 18 ? "High Risk" : score > 10 ? "Moderate Risk" : "Low Risk";
+}
+
+function logout() {
+  localStorage.removeItem("username");
+  window.location.href = "care.html";
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+}
+
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+</script>
+
+</body>
+</html>
