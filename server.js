@@ -113,6 +113,10 @@ app.post("/create-order", async (req, res) => {
 
 });
 
+app.get("/", (req, res) => {
+  res.sendFile(process.cwd() + "/care.html");
+});
+
 
 
 app.listen(5000, () =>
